@@ -26,7 +26,7 @@
                 const manifest = {
                     name: "CVATP — Suivi des portefeuilles",
                     short_name: "CVATP",
-                    description: "Suivi personnel des entrées et sorties PEA, Linxea, PER, Crypto",
+                    description: "Suivi personnel des entrées et sorties PEA, Linxea, Suravenir, PER, Crypto",
                     start_url: ".",
                     display: "standalone",
                     background_color: "#F4F6F5",
@@ -369,6 +369,10 @@
                     class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-600 border border-[#E2E8F0] cursor-pointer">
                     PEA
                 </button>
+                <button type="button" data-action="set-filter" data-envelope="Suravenir"
+                    class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-600 border border-[#E2E8F0] cursor-pointer">
+                    Suravenir
+                </button>
                 <button type="button" data-action="set-filter" data-envelope="PER / PERCO"
                     class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-600 border border-[#E2E8F0] cursor-pointer">
                     PER / PERCO
@@ -483,6 +487,7 @@
                         <option value="Linxea Spirit">Linxea Spirit (€)</option>
                         <option value="Linxea Avenir">Linxea Avenir (€)</option>
                         <option value="PEA">PEA (€)</option>
+                        <option value="Suravenir">Suravenir (€)</option>
                         <option value="PER / PERCO">PER / PERCO (€)</option>
                         <option value="Crypto">Crypto (USDC)</option>
                     </select>
@@ -1097,6 +1102,7 @@
             const EUR_ENVELOPES = new Set([
                 "Linxea Spirit",
                 "Linxea Avenir",
+                "Suravenir",
                 "PEA",
                 "PER / PERCO"
             ]);
@@ -1106,6 +1112,7 @@
                     "Linxea Spirit": 70,
                     "PEA": 30,
                     "Linxea Avenir": 0,
+                    "Suravenir": 0,
                     "PER / PERCO": 0
                 },
                 USDC: {
@@ -1904,7 +1911,7 @@
 
                 const valueByKey = new Map();
                 if (mode === "EUR") {
-                    ["Linxea Spirit", "PEA", "Linxea Avenir", "PER / PERCO"].forEach(env => valueByKey.set(env, 0));
+                    ["Linxea Spirit", "PEA", "Linxea Avenir", "Suravenir", "PER / PERCO"].forEach(env => valueByKey.set(env, 0));
                     openPositions.forEach(pos => {
                         if (!EUR_ENVELOPES.has(pos.envelope)) return;
                         const m = computeMetrics(pos);
@@ -2511,7 +2518,7 @@
                     const perfTextColor = m.pnl > 0.004 ? "text-[#0D8A58]" : (m.pnl < -0.004 ? "text-[#D63638]" : "text-gray-600");
 
                     const isExpanded = appState.globalDetailed || appState.expandedCardIds.has(pos.id);
-                    const isNavType = ["Linxea Spirit", "Linxea Avenir", "PER / PERCO"].includes(pos.envelope);
+                    const isNavType = ["Linxea Spirit", "Linxea Avenir", "Suravenir", "PER / PERCO"].includes(pos.envelope);
                     const buyLabel = isNavType ? "VL achat" : "Cours achat";
                     const curLabel = isClosed
                         ? (isNavType ? "VL sortie" : "Cours sortie")
